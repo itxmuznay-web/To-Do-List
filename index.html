@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>To Do List</title>
+    <style>
+    /* Body styling */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #b98d8d;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Main heading */
+#mainheading {
+  color: #333;
+}
+
+/* Paragraph */
+#main-para {
+  color: #44280e;
+  font-size: 16px;
+}
+
+/* Input box */
+input[type="text"] {
+  padding: 8px;
+  width: 70%;
+  margin: 10px 0;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+}
+
+/* Add Task button */
+.form-btn {
+  padding: 8px 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.form-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Task list */
+#theResult {
+  list-style-type: decimal;
+  padding-left: 20px;
+  margin-top: 20px;
+}
+
+#theResult li {
+  background-color: #fff;
+  padding: 8px 10px;
+  margin: 5px 0;
+  border-radius: 5px;
+  text-align: left;
+}
+
+    </style>
+  </head>
+ <body>
+    <div class="main-div">
+      <div class="headingdiv">
+        <h1 id="mainheading"> MyTodo App</h1>
+        <p id="main-para">
+         To-Do List is a simple web-based application designed to help users manage their daily tasks efficiently. It allows users to add tasks by typing into an input box and clicking the "Add Task" button, which then displays the task in a list.
+        </p>
+
+        <hr />
+        <br />
+
+        <form
+          class="main-form"
+          onsubmit="
+            addTask();
+            return false;
+          "
+        >
+          <label for="userInput">Enter your Task: </label>
+          <input
+            type="text"
+            id="userInput"
+            placeholder="e.g. Setup 2FA"
+            required
+          />
+          <br />
+          <button class="form-btn" type="submit">➕ Add this Task</button>
+        </form>
+      </div>
+      <div class="showResult">
+        <ol id="theResult"></ol>
+      </div>
+    </div>
+    <script>
+      function addTask() {
+        const taskText = document.querySelector("#userInput").value;
+        const resultBox = document.querySelector("#theResult");
+
+        resultBox.innerHTML = resultBox.innerHTML + `<li> ${taskText} </li>`;
+
+        document.querySelector("#userInput").value = "";
+      }
+    </script>
+  </body>
+</html>
+
+  </body>
+</html>
